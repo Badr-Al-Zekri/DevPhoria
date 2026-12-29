@@ -59,9 +59,7 @@
             <div class="text-center mx-auto pb-5 wow fadeIn" data-wow-delay=".3s" style="max-width: 600px;">
                 <h5 class="text-primary">Get In Touch</h5>
                 <h1 class="mb-3">Contact for any query</h1>
-                <p class="mb-2">The contact form is currently inactive. Get a functional and working contact form with Ajax
-                    & PHP in a few minutes. Just copy and paste the files, add a little code and you're done. <a
-                        href="https://htmlcodex.com/contact-form">Download Now</a>.</p>
+                <p class="mb-2">Send us a message and we will get back to you.</p>
             </div>
             <div class="contact-detail position-relative p-5">
                 <div class="row g-5 mb-5 justify-content-center">
@@ -112,24 +110,35 @@
                         </div>
                     </div>
                     <div class="col-lg-6 wow fadeIn" data-wow-delay=".5s">
-                        <div class="p-5 rounded contact-form">
+                        <form action="{{ route('contact.store') }}" method="POST" class="p-5 rounded contact-form">
+                            @csrf
+                            @if(session('success'))
+                                <div class="alert alert-success">{{ session('success') }}</div>
+                            @endif
+                            @if($errors->any())
+                                <div class="alert alert-danger">
+                                    @foreach ($errors->all() as $error)
+                                        <div>{{ $error }}</div>
+                                    @endforeach
+                                </div>
+                            @endif
                             <div class="mb-4">
-                                <input type="text" class="form-control border-0 py-3" placeholder="Your Name">
+                                <input type="text" name="name" value="{{ old('name') }}" maxlength="255" required class="form-control border-0 py-3" placeholder="Your Name">
                             </div>
                             <div class="mb-4">
-                                <input type="email" class="form-control border-0 py-3" placeholder="Your Email">
+                                <input type="email" name="email" value="{{ old('email') }}" maxlength="255" required class="form-control border-0 py-3" placeholder="Your Email">
                             </div>
                             <div class="mb-4">
-                                <input type="text" class="form-control border-0 py-3" placeholder="Project">
+                                <input type="text" name="subject" value="{{ old('subject', is_string(request()->query('subject')) ? request()->query('subject') : '') }}" maxlength="255" class="form-control border-0 py-3" placeholder="Project">
                             </div>
                             <div class="mb-4">
-                                <textarea class="w-100 form-control border-0 py-3" rows="6" cols="10"
-                                    placeholder="Message"></textarea>
+                                <textarea name="message" required maxlength="5000" class="w-100 form-control border-0 py-3" rows="6" cols="10"
+                                    placeholder="Message">{{ old('message') }}</textarea>
                             </div>
                             <div class="text-start">
-                                <button class="btn bg-primary text-white py-3 px-5" type="button">Send Message</button>
+                                <button class="btn bg-primary text-white py-3 px-5" type="submit">Send Message</button>
                             </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
