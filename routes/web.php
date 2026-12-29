@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContactController;
-use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\SearchController;
 
 
@@ -43,12 +42,8 @@ Route::get('/404', function () {
 });
 
 
-Route::get('/payment', [PaymentController::class, 'showPaymentPage'])->name('payment');
-
 Route::get('/search', [SearchController::class, 'search'])->name('search');
 
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
-
-Route::post('/payment/process', [PaymentController::class, 'processPayment'])->name('payment.process');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
 // Route::post('/search', action: [ProductController::class, 'SearchProduct']);
