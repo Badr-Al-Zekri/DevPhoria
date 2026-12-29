@@ -9,12 +9,15 @@ class SearchController extends Controller
 {
     public function search(Request $request)
     {
-        $query = $request->input('query');
+        $query = $request->query('query');
+        $query = is_string($query) ? mb_substr(trim($query), 0, 100) : '';
         $results = [];
 
-        // Search in home page
+        // Search the visible text of the home page, without tags or Blade directives.
         $homeContent = File::get(resource_path('views/pages/home.blade.php'));
-        if (stripos($homeContent, $query) !== false) {
+        $homeText = strip_tags(preg_replace('/^\s*@\w+.*$|\{\{.*?\}\}/m', '', $homeContent));
+
+        if ($query !== '' && mb_stripos($homeText, $query) !== false) {
             $results[] = [
                 'title' => 'Home Page',
                 'url' => route('home'),
