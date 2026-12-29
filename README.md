@@ -1,14 +1,14 @@
 # DevPhoria
 
-DevPhoria is a Laravel 11 web application for an IT services agency website.
+DevPhoria is a Laravel 12 web application for an IT services agency website.
 
-It is primarily built from an HTML Codex multi-page template and adapted into Blade views, with a small set of custom backend features (contact submission storage, simple keyword search, and simulated payment record storage).
+It is primarily built from an HTML Codex multi-page template and adapted into Blade views, with a small set of custom backend features (contact submission storage, and simple keyword search).
 
 ## Tech Stack
 
 ### Backend
 - PHP 8.2+
-- Laravel Framework 11 (`laravel/framework`)
+- Laravel Framework 12 (`laravel/framework`)
 - Laravel Sanctum
 - Laravel Tinker
 
@@ -28,8 +28,7 @@ These are mostly content/template pages rendered from `resources/views/pages/*`.
 
 ### Custom/backend behavior
 - **Contact submission endpoint**: `POST /contact` validates and stores messages in the `contacts` table.
-- **Service inquiry to payment flow**: service cards link to `/payment` with service and price query parameters.
-- **Simulated payment processing**: `POST /payment/process` validates input and stores a payment record with generated transaction ID in the `payments` table.
+- **Service inquiry flow**: service cards link to the contact form with the service name filled in as the subject. The site takes no payments.
 - **Keyword search modal**: `GET /search` performs a simple text search against `home.blade.php` content and renders result entries.
 
 ## Getting Started
@@ -92,11 +91,11 @@ php artisan migrate:fresh
 
 ## Project Structure (Concise)
 
-- `app/Http/Controllers/` — request handlers (`ContactController`, `PaymentController`, `SearchController`)
-- `app/Models/` — Eloquent models (`Contact`, `Payment`)
+- `app/Http/Controllers/` — request handlers (`ContactController`, `SearchController`)
+- `app/Models/` — Eloquent models (`Contact`)
 - `routes/web.php` — web routes
 - `resources/views/` — Blade layouts, partials, and page templates
-- `database/migrations/` — schema definitions including `contacts` and `payments`
+- `database/migrations/` — schema definitions including `contacts` (the old `payments` table migration is kept but no longer used)
 - `public/` — static template assets (CSS, JS, images, vendor libs)
 
 ## Troubleshooting
